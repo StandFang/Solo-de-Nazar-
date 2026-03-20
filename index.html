@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solo de Nazaré — Controle de Repertório</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d48806">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="img/logo.png">
+    <link rel="icon" type="image/png" href="img/logo.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="img/logo.png" alt="Logo Solo de Nazaré" class="logo" onerror="this.style.display='none'">
+            </div>
+            <h1>Solo de Nazaré</h1>
+            <p class="subtitle">Controle de Repertório</p>
+        </header>
+
+        <section class="display-panel">
+            <div class="status-label">ESTADO: <span id="status-text">PARADO</span></div>
+            <div class="track-info">
+                <span class="label">TOCANDO AGORA:</span>
+                <div id="current-track-name">Selecione uma música</div>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <section class="main-controls">
+            <button id="btn-play" class="btn btn-play" aria-label="Reproduzir">PLAY</button>
+            <button id="btn-pause" class="btn btn-pause" aria-label="Pausar">PAUSE</button>
+            <button id="btn-reset" class="btn btn-reset" aria-label="Recomeçar do início">RECOMEÇAR</button>
+        </section>
+
+        <section class="playlist-container">
+            <h3>SEQUÊNCIA DO REPERTÓRIO</h3>
+            <div id="playlist" class="playlist-grid"></div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 Solo de Nazaré - Sistema de Palco</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Registrar o Service Worker para garantir o modo offline do PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('PWA Offline ativo!', reg.scope))
+                .catch(err => console.error('Erro no PWA:', err));
+            });
+        }
+    </script>
+</body>
+</html>
